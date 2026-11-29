@@ -82,3 +82,49 @@ public:
         return r; 
     }
 };
+
+
+
+
+//combination III where array should be 0-9 and given k size and n target
+
+
+class Solution {
+    void helper(vector<int> &current, vector<vector<int>> &result,
+                vector<int> &nums, int i, int sum, int k, int n) {
+        if (sum == n && current.size() == k ) {//puhs frst
+            result.push_back(current);
+            return;
+        }
+        //inserting sum frst then checking if thats i== nums.size()....
+        if (sum > n || current.size() > k || i==nums.size()) { //prune i==nums.size() or i>9 [i=1]
+            return;
+        }
+
+        // pick
+        sum=sum+nums[i];
+        current.push_back(nums[i]);
+        helper(current, result, nums, i + 1, sum, k, n);
+
+        // not pick
+        sum=sum-nums[i];
+        current.pop_back();
+        helper(current, result, nums, i + 1, sum, k, n);
+    }
+
+   public:
+    vector<vector<int>> combinationSum3(int k, int n) {
+        vector<int> nums = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+        vector<int> c;
+        vector<vector<int>> result;
+        int i = 0;
+        int sum = 0;
+        helper(c, result, nums, i, sum, k, n);
+        return result;
+    }
+};
+
+
+
+//can do without explicitly considering array 
+// i=1 and then prune when i>9
